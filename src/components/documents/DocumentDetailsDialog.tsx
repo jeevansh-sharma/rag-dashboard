@@ -55,17 +55,17 @@ const DocumentDetailsDialog = ({
     };
 
     const details = document
-        ? [
-            { label: "File name", value: document.originalName },
-            { label: "File type", value: document.mimeType },
-            { label: "File size", value: formatFileSize(document.fileSize) },
-            { label: "Document ID", value: document.id },
-            { label: "Uploaded on", value: formatDate(document.createdAt) },
-            {lable: "Ingested on ", value: formatDate(document.ingestedAt)},
-            { label: "Chunk Count", value: document.chunkCount},
-            { label: "CheckSum", value: document.checkSum },
-        ]
-        : [];
+    ? [
+        { label: "File name", value: document.originalName },
+        { label: "File type", value: document.mimeType },
+        { label: "File size", value: formatFileSize(document.fileSize) },
+        { label: "Document ID", value: document.id },
+        { label: "Uploaded on", value: formatDate(document.createdAt) },
+        { label: "Ingested on", value: formatDate(document.ingestedAt) },
+        { label: "Chunk Count", value: String(document.chunkCount ?? 0) },
+        { label: "CheckSum", value: document.checkSum ?? "N/A" },
+    ]
+    : [];
 
     return (
         <Dialog
