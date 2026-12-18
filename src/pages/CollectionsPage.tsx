@@ -168,8 +168,8 @@ const handleOpenUpdateDialog = () => {
         
         
       fetchCollections();
-         
-    }, []);
+         console.log("hit")
+    }, [progressOpen]);
     const [menuAnchorEl, setMenuAnchorEl] =
     useState<null | HTMLElement>(null);
 

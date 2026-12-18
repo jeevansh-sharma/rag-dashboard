@@ -18,6 +18,7 @@ export interface DocumentProgress {
     error: string | null;
     started_at: string | null;
     completed_at: string | null;
+    originalName: string ;
 }
 export interface JobProgress {
     job_id: string;

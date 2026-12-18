@@ -3,6 +3,7 @@ import { useEffect, useState } from "react";
 
 export interface DocumentProgress {
     document_id: string;
+    originalName: string;
     status: "pending" | "processing" | "completed" | "failed" | "skipped";
     current_stage: string | null;
     stages: Record<string, string>;

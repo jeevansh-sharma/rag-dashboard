@@ -60,14 +60,7 @@ export default function IngestionProgressDialog({
                         Ingestion Progress
                     </Typography>
 
-                    {progress && (
-                        <Typography
-                            variant="caption"
-                            color="text.secondary"
-                        >
-                            {progress.status}
-                        </Typography>
-                    )}
+                    
                 </Stack>
             </DialogTitle>
 
@@ -86,7 +79,8 @@ export default function IngestionProgressDialog({
                     <Stack spacing={3}>
                         <Box>
                             <Stack
-                                 sx={{direction: "row",justifyContent: "space-between",mb:"1"}}
+                            direction= "row"
+                                 sx={{justifyContent: "space-between",mb:1.5}}
                             >
                                 <Typography sx={{fontWeight:600}}>
                                     Overall progress
@@ -101,17 +95,10 @@ export default function IngestionProgressDialog({
                             <LinearProgress
                                 variant="determinate"
                                 value={percentage}
-                                sx={{ height: 8, borderRadius: 5 }}
+                                sx={{ height: 8, borderRadius: 5,mb:1 }}
                             />
 
-                            <Typography
-                                variant="caption"
-                                color="text.secondary"
-                            >
-                                {progress.failed_documents} failed ·
-                                {progress.processing_documents} processing ·
-                                {progress.pending_documents} pending
-                            </Typography>
+                           
                         </Box>
 
                         <Stack spacing={1.5}>
