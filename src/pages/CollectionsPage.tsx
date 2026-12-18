@@ -35,7 +35,8 @@ import CreateCollectionDialog from "../components/collections/CreateCollectionsD
 import { Database, DatabaseMinus, Plus } from "lucide-react";
 import CollectionFormDialog from "../components/collections/CollectionsFormDialog";
 import CollectionActionDialog from "../components/collections/CollectionsActionsDialog";
-import { startIngestion } from "../services/ingestion";
+import { fetchJobProgress, startIngestion } from "../services/ingestion";
+import IngestionProgressDialog from "../components/ingestion/IngestionProgressDialog";
 
 const COLORS = {
     background: "#0B1020",
@@ -87,7 +88,7 @@ const CollectionsPage = () => {
     const [createOpen, setCreateOpen] = useState(false);
 const [deletingId, setDeletingId] = useState<string | null>(null);
     const [formDialogOpen, setFormDialogOpen] = useState(false);
-
+    const [jobId,setJobId] = useState("")
 const [formMode, setFormMode] =
     useState<"create" | "update">("create");
     const handleOpenCreateDialog = () => {
@@ -95,6 +96,7 @@ const [formMode, setFormMode] =
     setFormMode("create");
     setFormDialogOpen(true);
 };
+const [progressOpen, setProgressOpen] = useState(false)
 
 const [actionDialog, setActionDialog] = useState<{
     open: boolean;
@@ -132,7 +134,13 @@ const handleConfirmAction = async () =>{
         await deleteCollection(selectedCollection?.id || "not");
     }
     else if(actionDialog.open && actionDialog.action === "ingestion"){
-        await startIngestion(selectedCollection?.id || "not");
+        const result = await startIngestion(selectedCollection?.id || "not");
+        setJobId(result.data.jobId)
+        setActionDialog({
+            open: false,
+            action: "ingestion"
+        })
+        setProgressOpen(true)
         console.log("ingestion is started");
     }
 }
@@ -610,6 +618,12 @@ handleOpenActionDialog("ingestion");
     error={actionError}
     onClose={handleCloseActionDialog}
     onConfirm={handleConfirmAction}
+/>
+<IngestionProgressDialog
+    open={progressOpen}
+    jobId={jobId}
+    onClose={() => setProgressOpen(false)}
+    fetchProgress={fetchJobProgress}
 />
         </Box>
         

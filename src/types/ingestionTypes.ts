@@ -1,7 +1,7 @@
 export interface JobData{
-    jobId: String
-    collectionId: String
-    status: String
+    jobId: string
+    collectionId: string
+    status: string
 }
 
 export interface IngestionResponse{

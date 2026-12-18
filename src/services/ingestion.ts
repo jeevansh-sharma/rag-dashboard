@@ -8,9 +8,38 @@ const DOCUMENT_API =
     `${API_BASE_URL}/middleware/v1/in/api/collections`;
 
 
+export interface DocumentProgress {
+    document_id: string;
+    status: "pending" | "processing" | "completed" | "failed" | "skipped";
+    current_stage: string | null;
+    stages: Record<string, string>;
+    checksum: string | null;
+    chunk_count: number | null;
+    error: string | null;
+    started_at: string | null;
+    completed_at: string | null;
+}
+export interface JobProgress {
+    job_id: string;
+    collection_id: string;
+    status: string;
+    total_documents: number;
+    completed_documents: number;
+    failed_documents: number;
+    processing_documents: number;
+    pending_documents: number;
+    skipped_documents: number;
+    created_at: string;
+    started_at: string | null;
+    completed_at: string | null;
+    documents: DocumentProgress[];
+}
 
-
-
+interface JobProgressResponse {
+    success: boolean;
+    message: string;
+    data: JobProgress;
+}
 // 1. Upload document
 
 
@@ -37,6 +66,26 @@ export const startIngestion = async (
     }
 
     return result;
+};
+
+export const fetchJobProgress = async (
+    jobId: string
+): Promise<JobProgress> => {
+    const response = await apiRequest(
+        `${API_BASE_URL}/middleware/v1/in/api/jobs/${jobId}`,
+        {
+            method: "GET"
+        }
+    );
+    const result: JobProgressResponse = await response.json();
+
+    if (!response.ok || !result.success) {
+        throw new Error(
+            result.message || "Unable to fetch ingestion progress"
+        );
+    }
+
+    return result.data;
 };
 
 
