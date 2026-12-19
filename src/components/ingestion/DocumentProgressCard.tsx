@@ -38,8 +38,10 @@ export default function DocumentProgressCard({ document }: Props) {
     const completedStages = STAGES.filter(
         stage => document.stages?.[stage] === "completed"
     ).length;
-
-    const progress = (completedStages / STAGES.length) * 100;
+    const skippedStages = STAGES.filter(
+        stage => document.stages?.[stage] === "skipped"
+    ).length;
+    const progress = ((completedStages +  skippedStages) / STAGES.length) * 100;
 
     const getStageConfig = (stage: string) => {
         const status = document.stages?.[stage] ?? "pending";
@@ -72,6 +74,14 @@ export default function DocumentProgressCard({ document }: Props) {
                     label: "Failed",
                 };
 
+            case "skipped":
+                return {
+                    color: theme.palette.success.main,
+                    background: alpha(theme.palette.success.main, 0.09),
+                    border: alpha(theme.palette.success.main, 0.3),
+                    icon: <CheckCircleRoundedIcon fontSize="small" />,
+                    label: "Skipped",
+                };
             default:
                 return {
                     color: theme.palette.text.secondary,
@@ -191,7 +201,7 @@ alignItems:"center",
                                 variant="caption"
                                 color="text.secondary"
                             >
-                                {completedStages} of 5 stages completed
+                                {completedStages + skippedStages} of 5 stages completed
                             </Typography>
                         </Box>
 
